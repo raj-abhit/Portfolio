@@ -13,7 +13,7 @@
  * ─────────────────────────────────────────────────────────────
  */
 const CONFIG = {
-  GROQ_API_KEY: 'YOUR_GROQ_API_KEY_HERE',
+  GROQ_API_KEY: '',  // Loaded from server (.env) at runtime
 
   // Model: llama-3.3-70b-versatile (free on Groq)
   GROQ_MODEL: 'llama-3.3-70b-versatile',

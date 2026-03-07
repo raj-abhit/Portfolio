@@ -13,6 +13,17 @@
   let isOpen  = false;
   let isBusy  = false;
 
+  // ── Load API key from server ────────────────────────
+  (async function loadApiKey() {
+    try {
+      const res = await fetch('/api/config');
+      if (res.ok) {
+        const data = await res.json();
+        if (data.GROQ_API_KEY) CONFIG.GROQ_API_KEY = data.GROQ_API_KEY;
+      }
+    } catch (e) { /* will fall back to CONFIG default */ }
+  })();
+
   // ── Toggle ──────────────────────────────────────────
   function toggleOracle() {
     isOpen = !isOpen;
