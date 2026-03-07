@@ -1,0 +1,666 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Abhit Raj — AI/ML Engineer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css?v=8">
+</head>
+<body>
+
+  <canvas id="matrix-canvas"></canvas>
+
+  <!-- ── BOOT SCREEN ── -->
+  <div id="boot-screen">
+    <div id="boot-content">
+      <div class="boot-header">
+        <span class="gc">MATRIX_OS</span>&nbsp;v2.0&nbsp;&nbsp;|&nbsp;&nbsp;<span class="dc" id="boot-clock">--</span>
+        <span class="rc blink">◉ SECURE CHANNEL ACTIVE</span>
+      </div>
+      <div id="boot-log"></div>
+      <div id="boot-footer">
+        <span class="dc">// LOADING</span>
+        <div id="boot-bar-wrap"><div id="boot-bar"></div></div>
+        <span class="gc" id="boot-pct">0%</span>
+      </div>
+      <div id="boot-skip" class="blink dc">[ PRESS ANY KEY OR CLICK TO ENTER ]</div>
+    </div>
+  </div>
+
+  <!-- ── MAIN ── -->
+  <div id="portfolio">
+
+    <!-- NAV -->
+    <nav id="navbar">
+      <a href="#hero" class="nav-logo">AR<span class="gc">.</span></a>
+      <div class="nav-links" id="nav-links">
+        <a href="#about"      class="nav-link">About</a>
+        <a href="#projects"   class="nav-link">Projects</a>
+        <a href="#skills"     class="nav-link">Skills</a>
+        <a href="#experience" class="nav-link">Experience</a>
+        <a href="#contact"    class="nav-link">Contact</a>
+      </div>
+      <div class="nav-right">
+        <a href="#" id="oracle-nav-btn" class="nav-oracle">Ask Me <span class="gc">↗</span></a>
+        <button id="hamburger" class="hamburger" aria-label="Menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </nav>
+
+    <!-- Mobile nav drawer -->
+    <div id="mobile-nav">
+      <a href="#about"      class="mob-link">01 — About</a>
+      <a href="#projects"   class="mob-link">02 — Projects</a>
+      <a href="#skills"     class="mob-link">03 — Skills</a>
+      <a href="#experience" class="mob-link">04 — Experience</a>
+      <a href="#contact"    class="mob-link">05 — Contact</a>
+    </div>
+
+    <!-- ── HERO ── -->
+    <section id="hero">
+      <div class="hero-inner">
+        <p class="hero-eyebrow dc">// IDENTITY_LOADED</p>
+        <h1 class="glitch" data-text="ABHIT RAJ">ABHIT RAJ</h1>
+        <div class="hero-role">
+          <span class="dc">&gt;&nbsp;</span><span id="typing-text"></span><span class="blink gc">_</span>
+        </div>
+        <p class="hero-bio">
+          I build <span class="gc">LLM applications</span>, <span class="gc">RAG systems</span>, and
+          <span class="gc">multi-agent AI pipelines</span> that run in production —
+          not just notebooks. Currently interning at DigitalYug Innovation, graduating July&nbsp;2026.
+        </p>
+        <div class="hero-socials">
+          <a href="https://github.com/raj-abhit"        target="_blank" class="social-link">GitHub</a>
+          <span class="dc">·</span>
+          <a href="https://linkedin.com/in/abhit-raj12" target="_blank" class="social-link">LinkedIn</a>
+          <span class="dc">·</span>
+          <a href="mailto:rajabhit867@gmail.com"                         class="social-link">Email</a>
+          <span class="dc">·</span>
+          <a href="https://leetcode.com/u/Abhit_Raj/"          target="_blank" class="social-link">LeetCode</a>
+        </div>
+        <div class="hero-actions">
+          <a href="#projects" class="btn-primary">View Projects</a>
+          <a href="resume.pdf" download class="btn-ghost">Download Resume</a>
+        </div>
+        <div class="hero-stats">
+          <div class="hstat">
+            <span class="hstat-n gc" data-target="21">0</span>
+            <span class="hstat-l">Repos</span>
+          </div>
+          <div class="hstat">
+            <span class="hstat-n gc" data-target="2">0</span>
+            <span class="hstat-l">Internships</span>
+          </div>
+          <div class="hstat">
+            <span class="hstat-n gc" data-target="4">0</span>
+            <span class="hstat-l">AI Systems Built</span>
+          </div>
+          <div class="hstat">
+            <span class="hstat-n gc" data-target="2026">0</span>
+            <span class="hstat-l">Graduating</span>
+          </div>
+        </div>
+      </div>
+      <a href="#about" class="scroll-hint" aria-label="Scroll down">
+        <span class="dc">scroll</span>
+        <span class="scroll-arrow">↓</span>
+      </a>
+    </section>
+
+    <!-- TICKER -->
+    <div class="ticker-wrap" aria-hidden="true">
+      <div class="ticker" id="ticker"></div>
+    </div>
+
+    <!-- ── ABOUT ── -->
+    <section id="about" class="section">
+      <div class="sec-label dc">// 01</div>
+      <h2 class="sec-title">About</h2>
+      <div class="about-grid">
+        <div class="about-card reveal">
+          <div class="photo-box">
+            <div class="about-avatar-3d">
+              <svg viewBox="0 0 120 140" xmlns="http://www.w3.org/2000/svg" class="cyborg-svg about-cyborg">
+                <defs>
+                  <linearGradient id="skin2" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#c4956a"/><stop offset="100%" stop-color="#a37b54"/></linearGradient>
+                  <linearGradient id="metal2" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#3a3a3a"/><stop offset="40%" stop-color="#5a5a5a"/><stop offset="100%" stop-color="#2a2a2a"/></linearGradient>
+                  <clipPath id="hH2"><rect x="0" y="0" width="60" height="140"/></clipPath>
+                  <clipPath id="rH2"><rect x="60" y="0" width="60" height="140"/></clipPath>
+                  <filter id="g2"><feGaussianBlur stdDeviation="2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+                </defs>
+                <g clip-path="url(#hH2)">
+                  <ellipse cx="60" cy="38" rx="28" ry="32" fill="url(#skin2)"/>
+                  <path d="M32,28 Q36,8 60,10 Q60,10 60,38 Q50,18 38,22 Z" fill="#1a1a1a"/>
+                  <ellipse cx="48" cy="36" rx="5.5" ry="3.5" fill="white"/><circle cx="49" cy="36" r="2.2" fill="#3a2510"/><circle cx="49.5" cy="35.5" r="0.8" fill="black"/>
+                  <path d="M41,30 Q48,27 55,30" stroke="#1a1a1a" stroke-width="1.5" fill="none"/>
+                  <path d="M57,38 Q59,44 56,46" stroke="#a37b54" stroke-width="1" fill="none"/>
+                  <path d="M48,52 Q54,55 60,53" stroke="#8b5e3c" stroke-width="1.2" fill="none"/>
+                  <ellipse cx="32" cy="40" rx="4" ry="6" fill="url(#skin2)"/>
+                  <rect x="48" y="64" width="12" height="12" fill="url(#skin2)" rx="2"/>
+                </g>
+                <g clip-path="url(#rH2)">
+                  <ellipse cx="60" cy="38" rx="28" ry="32" fill="url(#metal2)"/>
+                  <path d="M60,8 L64,6 L88,20 L86,28" stroke="#00ff41" stroke-width="0.4" fill="none" opacity="0.5"/>
+                  <line x1="60" y1="8" x2="60" y2="70" stroke="#00ff41" stroke-width="0.5" opacity="0.3"/>
+                  <g filter="url(#g2)"><rect x="66" y="32" width="12" height="8" rx="2" fill="#111" stroke="#00ff41" stroke-width="0.8"/><circle cx="72" cy="36" r="3" fill="#00ff41"/><circle cx="72" cy="36" r="1.2" fill="#fff"/></g>
+                  <path d="M65,29 L80,28" stroke="#00ff41" stroke-width="1" opacity="0.6"/>
+                  <path d="M60,52 L72,52 L76,50" stroke="#00ff41" stroke-width="0.8" fill="none" opacity="0.6"/>
+                  <rect x="84" y="34" width="5" height="12" rx="1" fill="#333" stroke="#555" stroke-width="0.5"/>
+                  <circle cx="86.5" cy="33" r="2" fill="#00ff41" filter="url(#g2)"/>
+                  <rect x="60" y="64" width="12" height="12" fill="url(#metal2)" rx="1"/>
+                </g>
+                <line x1="60" y1="6" x2="60" y2="76" stroke="#00ff41" stroke-width="0.6" opacity="0.7"/>
+                <path d="M48,76 Q44,76 28,82 Q22,86 20,94 L20,120 Q20,126 28,128 L48,128 Z" fill="#1a1a2e" stroke="#333" stroke-width="0.5"/>
+                <path d="M72,76 Q76,76 92,82 Q98,86 100,94 L100,120 Q100,126 92,128 L72,128 Z" fill="url(#metal2)" stroke="#555" stroke-width="0.5"/>
+                <g opacity="0.4" stroke="#00ff41" stroke-width="0.3" fill="none"><path d="M76,96 L82,96 L82,104 L88,104"/><path d="M80,100 L80,112 L86,112"/><circle cx="88" cy="104" r="1.2" fill="#00ff41"/></g>
+                <rect x="48" y="76" width="24" height="52" fill="#0a0a0a" rx="1" stroke="#333" stroke-width="0.5"/>
+                <g filter="url(#g2)"><circle cx="60" cy="98" r="6" fill="#001a0a" stroke="#00ff41" stroke-width="0.8"/><circle cx="60" cy="98" r="3.5" fill="#003311" stroke="#00ff41" stroke-width="0.5"/><circle cx="60" cy="98" r="1.5" fill="#00ff41"/></g>
+              </svg>
+            </div>
+            <div class="photo-tag dc">abhit_raj</div>
+          </div>
+          <div class="about-meta">
+            <div class="meta-row"><span class="meta-k dc">Role</span><span class="meta-v">AI/ML Engineer</span></div>
+            <div class="meta-row"><span class="meta-k dc">Location</span><span class="meta-v">Jalandhar, India</span></div>
+            <div class="meta-row"><span class="meta-k dc">Status</span><span class="meta-v gc">● Open to work</span></div>
+            <div class="meta-row"><span class="meta-k dc">Degree</span><span class="meta-v">B.Tech CS+AIML</span></div>
+            <div class="meta-row"><span class="meta-k dc">Grad</span><span class="meta-v">July 2026</span></div>
+          </div>
+        </div>
+        <div class="about-bio reveal">
+          <p>
+            I'm an AI/ML Engineer specializing in <strong class="gc">Large Language Models</strong>,
+            <strong class="gc">Retrieval-Augmented Generation</strong>, and
+            <strong class="gc">Agentic AI</strong> architectures.
+          </p>
+          <p>
+            My journey started with classical ML — price prediction models, sentiment analysis, data pipelines.
+            Then I pivoted hard into the LLM space: building RAG systems over legal documents, orchestrating
+            5-agent CrewAI pipelines for market research, deploying multi-language medical AI on FastAPI.
+          </p>
+          <p>
+            Every project I ship is production-ready — Docker, FastAPI, proper APIs. Not just Jupyter notebooks.
+          </p>
+          <blockquote class="about-quote">
+            <span class="dc">//</span> "There is no spoon. There is only data."
+          </blockquote>
+          <div class="about-links">
+            <a href="https://github.com/raj-abhit"        target="_blank" class="pill-link">GitHub ↗</a>
+            <a href="https://linkedin.com/in/abhit-raj12" target="_blank" class="pill-link">LinkedIn ↗</a>
+            <a href="https://leetcode.com/u/Abhit_Raj/"   target="_blank" class="pill-link">LeetCode ↗</a>
+            <a href="mailto:rajabhit867@gmail.com"                         class="pill-link">Email ↗</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── PROJECTS ── -->
+    <section id="projects" class="section section-alt">
+      <div class="sec-label dc">// 02</div>
+      <h2 class="sec-title">Projects</h2>
+      <p class="sec-sub dc">Production-grade AI systems — all deployed, all on GitHub.</p>
+
+      <div class="proj-list">
+
+        <div class="proj-item reveal">
+          <div class="proj-left">
+            <span class="proj-num dc">01</span>
+          </div>
+          <div class="proj-body">
+            <div class="proj-top">
+              <h3 class="proj-name">Legal RAG System</h3>
+              <span class="proj-badge">Deployed ◉</span>
+            </div>
+            <p class="proj-desc">
+              RAG application for Indian law — indexes 7 statutes (Constitution, BNS 2023, BNSS 2023,
+              RTI, POCSO, IT Act, NDPS) into a FAISS vector store. Supports English, Hindi, and Hinglish
+              queries with conversation memory and source attribution.
+            </p>
+            <div class="proj-insight">
+              <span class="dc">Key:</span> all-MiniLM-L6-v2 embeddings + Groq LLaMA-3.3-70b →
+              sub-second legal querying across 7 major Indian statutes.
+            </div>
+            <div class="proj-footer">
+              <div class="stack">
+                <span class="tag">LangChain</span><span class="tag">FAISS</span>
+                <span class="tag">Groq</span><span class="tag">FastAPI</span><span class="tag">Docker</span>
+              </div>
+              <a href="https://github.com/raj-abhit/Legal-RAG-system" target="_blank" class="proj-link">GitHub ↗</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="proj-item reveal">
+          <div class="proj-left">
+            <span class="proj-num dc">02</span>
+          </div>
+          <div class="proj-body">
+            <div class="proj-top">
+              <h3 class="proj-name">Market Research AI Agent</h3>
+              <span class="proj-badge">Deployed ◉</span>
+            </div>
+            <p class="proj-desc">
+              5-agent CrewAI pipeline that does fully autonomous market research — market sizing,
+              competitive intelligence, customer insights, product strategy, and outputs an
+              investor-ready business memo.
+            </p>
+            <div class="proj-insight">
+              <span class="dc">Key:</span> Sequential specialist agents — Market Analyst → Competitive Intel →
+              Customer Insights → Product Strategy → Business Analyst.
+            </div>
+            <div class="proj-footer">
+              <div class="stack">
+                <span class="tag">CrewAI</span><span class="tag">Groq LLaMA 3</span>
+                <span class="tag">Selenium</span><span class="tag">Docker</span>
+              </div>
+              <a href="https://github.com/raj-abhit/market_research-AI-Agent" target="_blank" class="proj-link">GitHub ↗</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="proj-item reveal">
+          <div class="proj-left">
+            <span class="proj-num dc">03</span>
+          </div>
+          <div class="proj-body">
+            <div class="proj-top">
+              <h3 class="proj-name">Doctor Recommendation AI</h3>
+              <span class="proj-badge">Deployed ◉</span>
+            </div>
+            <p class="proj-desc">
+              Symptom input in 6 Indian languages → Helsinki-NLP MarianMT translation →
+              Gemini API urgency triage → fine-tuned BiomedNLP-PubMedBERT classifies
+              to one of 20 doctor specializations. Full FastAPI + Docker deployment.
+            </p>
+            <div class="proj-insight">
+              <span class="dc">Key:</span> Multi-language medical AI pipeline: translate → triage → classify → serve.
+            </div>
+            <div class="proj-footer">
+              <div class="stack">
+                <span class="tag">PyTorch</span><span class="tag">Transformers</span>
+                <span class="tag">Gemini API</span><span class="tag">FastAPI</span><span class="tag">Docker</span>
+              </div>
+              <a href="https://github.com/raj-abhit/med_project" target="_blank" class="proj-link">GitHub ↗</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="proj-item reveal">
+          <div class="proj-left">
+            <span class="proj-num dc">04</span>
+          </div>
+          <div class="proj-body">
+            <div class="proj-top">
+              <h3 class="proj-name">Research Blog AI Agent</h3>
+              <span class="proj-badge">Deployed ◉</span>
+            </div>
+            <p class="proj-desc">
+              2-agent CrewAI pipeline: a Research Generator that digs into any topic,
+              then a Blog Writer transforms the raw research into a polished blog post.
+              Modular LLM backend — swap OpenAI, Groq, or Anthropic with one config change.
+            </p>
+            <div class="proj-insight">
+              <span class="dc">Key:</span> Clean agent separation + multi-provider LLM support.
+            </div>
+            <div class="proj-footer">
+              <div class="stack">
+                <span class="tag">CrewAI</span><span class="tag">LangChain</span>
+                <span class="tag">Groq</span><span class="tag">OpenAI</span>
+              </div>
+              <a href="https://github.com/raj-abhit/Research-Blog_Ai_Agent" target="_blank" class="proj-link">GitHub ↗</a>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ── SKILLS ── -->
+    <section id="skills" class="section">
+      <div class="sec-label dc">// 03</div>
+      <h2 class="sec-title">Skills</h2>
+      <p class="sec-sub dc">Technologies I use to ship production AI systems.</p>
+
+      <div class="skills-grid">
+        <div class="skill-group reveal">
+          <div class="sg-header">
+            <span class="sg-icon">🧠</span>
+            <span class="sg-title">Generative AI</span>
+          </div>
+          <div class="tags">
+            <span class="tag bright">LangChain</span>
+            <span class="tag bright">LangGraph</span>
+            <span class="tag bright">CrewAI</span>
+            <span class="tag bright">RAG</span>
+            <span class="tag bright">FAISS</span>
+            <span class="tag bright">Prompt Engineering</span>
+            <span class="tag bright">Groq API</span>
+            <span class="tag bright">Gemini API</span>
+          </div>
+        </div>
+        <div class="skill-group reveal">
+          <div class="sg-header">
+            <span class="sg-icon">⚡</span>
+            <span class="sg-title">ML / Deep Learning</span>
+          </div>
+          <div class="tags">
+            <span class="tag bright">PyTorch</span>
+            <span class="tag bright">TensorFlow</span>
+            <span class="tag bright">Scikit-Learn</span>
+            <span class="tag bright">Transformers</span>
+            <span class="tag bright">BERT</span>
+            <span class="tag bright">LSTM</span>
+            <span class="tag bright">HuggingFace</span>
+          </div>
+        </div>
+        <div class="skill-group reveal">
+          <div class="sg-header">
+            <span class="sg-icon">💾</span>
+            <span class="sg-title">Data & Languages</span>
+          </div>
+          <div class="tags">
+            <span class="tag bright">Python</span>
+            <span class="tag bright">SQL</span>
+            <span class="tag bright">Pandas</span>
+            <span class="tag bright">NumPy</span>
+            <span class="tag bright">Matplotlib</span>
+            <span class="tag bright">Seaborn</span>
+          </div>
+        </div>
+        <div class="skill-group reveal">
+          <div class="sg-header">
+            <span class="sg-icon">🔧</span>
+            <span class="sg-title">Infrastructure</span>
+          </div>
+          <div class="tags">
+            <span class="tag bright">FastAPI</span>
+            <span class="tag bright">Docker</span>
+            <span class="tag bright">Streamlit</span>
+            <span class="tag bright">Git</span>
+            <span class="tag bright">SQLAlchemy</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── EXPERIENCE ── -->
+    <section id="experience" class="section section-alt">
+      <div class="sec-label dc">// 04</div>
+      <h2 class="sec-title">Experience</h2>
+
+      <div class="exp-list">
+
+        <div class="exp-item reveal">
+          <div class="exp-meta">
+            <span class="exp-period dc">Dec 2025 — Present</span>
+            <span class="exp-current">Current</span>
+          </div>
+          <div class="exp-body">
+            <h3 class="exp-role">AI / ML Intern</h3>
+            <div class="exp-company gc">DigitalYug Innovation</div>
+            <ul class="exp-bullets">
+              <li>Built AI-powered RAG applications using LLMs for context-aware document querying</li>
+              <li>Developed Transformer-based deep learning pipelines for prediction and classification</li>
+              <li>Deployed model inference via FastAPI backend services</li>
+            </ul>
+            <div class="tags" style="margin-top:.8rem">
+              <span class="tag">RAG</span><span class="tag">LLM</span>
+              <span class="tag">Transformers</span><span class="tag">FastAPI</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="exp-item reveal">
+          <div class="exp-meta">
+            <span class="exp-period dc">Sep 2025 — Nov 2025</span>
+          </div>
+          <div class="exp-body">
+            <h3 class="exp-role">Data Science Intern</h3>
+            <div class="exp-company gc">Unified Mentor</div>
+            <ul class="exp-bullets">
+              <li>Built Laptop Price Prediction model achieving 92%+ R²</li>
+              <li>Developed Healthcare Recommendation System and Stock Analysis pipeline</li>
+              <li>Deployed 3 Streamlit web apps for interactive model demonstration</li>
+            </ul>
+            <div class="tags" style="margin-top:.8rem">
+              <span class="tag">Scikit-Learn</span><span class="tag">Pandas</span>
+              <span class="tag">Streamlit</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Education + Certs + Achievements row -->
+      <div class="eca-row">
+        <div class="eca-card reveal">
+          <div class="eca-icon">🎓</div>
+          <div class="eca-label dc">Education</div>
+          <div class="eca-main">B.Tech CS with AIML</div>
+          <div class="eca-sub gc">IKGPTU</div>
+          <div class="eca-date dc">2022 — 2026</div>
+        </div>
+        <div class="eca-card reveal">
+          <div class="eca-icon">📜</div>
+          <div class="eca-label dc">Certifications</div>
+          <div class="eca-item">AI Engineer — 365 + Udemy</div>
+          <div class="eca-item">SQL — HackerRank</div>
+          <div class="eca-item">Data Science & ML — Udemy</div>
+        </div>
+        <div class="eca-card reveal">
+          <div class="eca-icon">🏆</div>
+          <div class="eca-label dc">Achievements</div>
+          <div class="eca-item">🏀 Basketball Captain — Silver Medal, IKGPTU</div>
+          <div class="eca-item">📋 Placement Coordinator — 200+ students</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── CONTACT ── -->
+    <section id="contact" class="section contact-section">
+      <div class="sec-label dc">// 05</div>
+      <h2 class="sec-title">Let's Connect</h2>
+      <p class="contact-sub">
+        Open to AI/ML engineering roles, internship extensions, and research collaborations.
+      </p>
+      <a href="mailto:rajabhit867@gmail.com" class="contact-email">
+        rajabhit867@gmail.com
+      </a>
+      <div class="contact-links">
+        <a href="https://github.com/raj-abhit"        target="_blank" class="pill-link">GitHub ↗</a>
+        <a href="https://linkedin.com/in/abhit-raj12" target="_blank" class="pill-link">LinkedIn ↗</a>
+        <a href="https://leetcode.com/u/Abhit_Raj/"   target="_blank" class="pill-link">LeetCode ↗</a>
+        <a href="resume.pdf" download                               class="pill-link">Resume ↗</a>
+      </div>
+    </section>
+
+    <footer>
+      <span class="dc">Abhit Raj © 2026</span>
+      <span class="dc">·</span>
+      <span class="dc">Built with pure HTML / CSS / JS</span>
+      <span class="dc">·</span>
+      <span class="dc">// There is no spoon.</span>
+    </footer>
+
+  </div><!-- /#portfolio -->
+
+  <!-- ── ORACLE CHATBOT ── -->
+  <div id="oracle-wrap">
+    <button id="oracle-btn" aria-label="Talk to Abhit's AI">
+      <div class="avatar-bubble" id="avatar-bubble">Wanna know me?</div>
+      <div class="avatar-3d" id="avatar-3d">
+        <!-- Rotating orbit ring -->
+        <div class="orbit-ring"></div>
+        <!-- SVG Cyborg Character -->
+        <div class="avatar-svg-wrap">
+          <svg viewBox="0 0 120 140" xmlns="http://www.w3.org/2000/svg" class="cyborg-svg">
+            <defs>
+              <!-- Human skin gradient -->
+              <linearGradient id="skin" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#c4956a"/>
+                <stop offset="100%" stop-color="#a37b54"/>
+              </linearGradient>
+              <!-- Metal gradient for robot side -->
+              <linearGradient id="metal" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#3a3a3a"/>
+                <stop offset="40%" stop-color="#5a5a5a"/>
+                <stop offset="100%" stop-color="#2a2a2a"/>
+              </linearGradient>
+              <!-- Cyber glow -->
+              <radialGradient id="cyberGlow">
+                <stop offset="0%" stop-color="#00ff41" stop-opacity="0.9"/>
+                <stop offset="100%" stop-color="#00ff41" stop-opacity="0"/>
+              </radialGradient>
+              <!-- Split mask — left human, right robot -->
+              <clipPath id="humanHalf"><rect x="0" y="0" width="60" height="140"/></clipPath>
+              <clipPath id="robotHalf"><rect x="60" y="0" width="60" height="140"/></clipPath>
+              <!-- Glow filter -->
+              <filter id="glow1"><feGaussianBlur stdDeviation="2" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+              <filter id="glow2"><feGaussianBlur stdDeviation="3.5" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+            </defs>
+
+            <!-- ═══ HEAD — HUMAN HALF (left) ═══ -->
+            <g clip-path="url(#humanHalf)">
+              <!-- Head shape -->
+              <ellipse cx="60" cy="38" rx="28" ry="32" fill="url(#skin)"/>
+              <!-- Hair -->
+              <path d="M32,28 Q36,8 60,10 Q60,10 60,38 Q50,18 38,22 Z" fill="#1a1a1a"/>
+              <!-- Human eye -->
+              <ellipse cx="48" cy="36" rx="5.5" ry="3.5" fill="white"/>
+              <circle cx="49" cy="36" r="2.2" fill="#3a2510"/>
+              <circle cx="49.5" cy="35.5" r="0.8" fill="black"/>
+              <!-- Eyebrow -->
+              <path d="M41,30 Q48,27 55,30" stroke="#1a1a1a" stroke-width="1.5" fill="none"/>
+              <!-- Nose (half) -->
+              <path d="M57,38 Q59,44 56,46" stroke="#a37b54" stroke-width="1" fill="none"/>
+              <!-- Mouth (half) -->
+              <path d="M48,52 Q54,55 60,53" stroke="#8b5e3c" stroke-width="1.2" fill="none"/>
+              <!-- Ear -->
+              <ellipse cx="32" cy="40" rx="4" ry="6" fill="url(#skin)" stroke="#a37b54" stroke-width="0.5"/>
+              <!-- Neck human side -->
+              <rect x="48" y="64" width="12" height="12" fill="url(#skin)" rx="2"/>
+            </g>
+
+            <!-- ═══ HEAD — ROBOT HALF (right) ═══ -->
+            <g clip-path="url(#robotHalf)">
+              <!-- Head shape — metal -->
+              <ellipse cx="60" cy="38" rx="28" ry="32" fill="url(#metal)"/>
+              <!-- Metal plate lines -->
+              <path d="M60,8 L64,6 L88,20 L86,28" stroke="#00ff41" stroke-width="0.4" fill="none" opacity="0.5"/>
+              <path d="M65,15 L78,18 L82,28" stroke="#555" stroke-width="0.6" fill="none"/>
+              <path d="M68,25 L80,30 L84,40" stroke="#444" stroke-width="0.5" fill="none"/>
+              <!-- Panel seams -->
+              <line x1="60" y1="8" x2="60" y2="70" stroke="#00ff41" stroke-width="0.5" opacity="0.3"/>
+              <path d="M65,20 Q75,22 82,30" stroke="#666" stroke-width="0.8" fill="none"/>
+              <!-- Cyber eye — glowing -->
+              <g filter="url(#glow1)">
+                <rect x="66" y="32" width="12" height="8" rx="2" fill="#111" stroke="#00ff41" stroke-width="0.8"/>
+                <circle cx="72" cy="36" r="3" fill="#00ff41" class="cyber-eye"/>
+                <circle cx="72" cy="36" r="1.2" fill="#fff"/>
+              </g>
+              <!-- Robot eyebrow — tech line -->
+              <path d="M65,29 L80,28" stroke="#00ff41" stroke-width="1" opacity="0.6"/>
+              <!-- Nose (robot half) -->
+              <path d="M63,40 L60,46" stroke="#555" stroke-width="1" fill="none"/>
+              <!-- Mouth — robot slit -->
+              <path d="M60,52 L72,52 L76,50" stroke="#00ff41" stroke-width="0.8" fill="none" opacity="0.6"/>
+              <line x1="62" y1="54" x2="70" y2="54" stroke="#333" stroke-width="0.5"/>
+              <!-- Ear — antenna/tech -->
+              <rect x="84" y="34" width="5" height="12" rx="1" fill="#333" stroke="#555" stroke-width="0.5"/>
+              <circle cx="86.5" cy="33" r="2" fill="#00ff41" filter="url(#glow1)" class="antenna-light"/>
+              <!-- Neck robot side -->
+              <rect x="60" y="64" width="12" height="12" fill="url(#metal)" rx="1"/>
+              <line x1="64" y1="66" x2="64" y2="74" stroke="#00ff41" stroke-width="0.4" opacity="0.5"/>
+              <line x1="68" y1="66" x2="68" y2="74" stroke="#555" stroke-width="0.3"/>
+            </g>
+
+            <!-- ═══ CENTER LINE — the split ═══ -->
+            <line x1="60" y1="6" x2="60" y2="76" stroke="#00ff41" stroke-width="0.6" opacity="0.7" filter="url(#glow1)"/>
+
+            <!-- ═══ SHOULDERS & TORSO ═══ -->
+            <!-- Human shoulder (left) -->
+            <path d="M48,76 Q44,76 28,82 Q22,86 20,94 L20,120 Q20,126 28,128 L48,128 L48,76 Z" fill="url(#skin)"/>
+            <!-- Shirt/jacket on human side -->
+            <path d="M48,82 Q44,82 30,86 Q24,90 22,96 L22,124 Q22,126 28,127 L48,127 Z" fill="#1a1a2e" stroke="#333" stroke-width="0.5"/>
+            <!-- Collar -->
+            <path d="M48,76 Q45,80 44,86" stroke="#333" stroke-width="0.8" fill="none"/>
+
+            <!-- Robot shoulder (right) -->
+            <path d="M72,76 Q76,76 92,82 Q98,86 100,94 L100,120 Q100,126 92,128 L72,128 L72,76 Z" fill="url(#metal)" stroke="#555" stroke-width="0.5"/>
+            <!-- Metal plates on robot shoulder -->
+            <path d="M76,80 L90,86 L94,94 L94,110" stroke="#00ff41" stroke-width="0.4" fill="none" opacity="0.5"/>
+            <path d="M80,84 L88,88" stroke="#666" stroke-width="0.6" fill="none"/>
+            <path d="M78,92 L92,96 L96,104" stroke="#444" stroke-width="0.5" fill="none"/>
+            <!-- Circuit pattern on robot torso -->
+            <g opacity="0.4" stroke="#00ff41" stroke-width="0.3" fill="none">
+              <path d="M76,96 L82,96 L82,104 L88,104"/>
+              <path d="M80,100 L80,112 L86,112"/>
+              <path d="M74,108 L78,108 L78,116 L84,116"/>
+              <circle cx="88" cy="104" r="1.2" fill="#00ff41"/>
+              <circle cx="86" cy="112" r="1" fill="#00ff41"/>
+              <circle cx="84" cy="116" r="1" fill="#00ff41"/>
+            </g>
+            <!-- Robot arm joint -->
+            <g filter="url(#glow1)">
+              <circle cx="96" cy="90" r="4" fill="#222" stroke="#00ff41" stroke-width="0.6"/>
+              <circle cx="96" cy="90" r="1.5" fill="#00ff41"/>
+            </g>
+
+            <!-- Center chest line -->
+            <rect x="48" y="76" width="24" height="52" fill="#111" rx="1"/>
+            <!-- Chest plate detail -->
+            <rect x="50" y="80" width="20" height="46" fill="#0a0a0a" rx="1" stroke="#333" stroke-width="0.5"/>
+            <!-- Arc reactor / core -->
+            <g filter="url(#glow2)">
+              <circle cx="60" cy="98" r="6" fill="#001a0a" stroke="#00ff41" stroke-width="0.8"/>
+              <circle cx="60" cy="98" r="3.5" fill="#003311" stroke="#00ff41" stroke-width="0.5"/>
+              <circle cx="60" cy="98" r="1.5" fill="#00ff41" class="core-light"/>
+            </g>
+            <!-- Core connecting lines -->
+            <g stroke="#00ff41" stroke-width="0.3" opacity="0.4">
+              <line x1="60" y1="92" x2="60" y2="85"/>
+              <line x1="60" y1="104" x2="60" y2="120"/>
+              <line x1="54" y1="98" x2="50" y2="98"/>
+              <line x1="66" y1="98" x2="70" y2="98"/>
+            </g>
+          </svg>
+          <!-- Scan line overlay -->
+          <div class="avatar-scanline"></div>
+        </div>
+        <!-- Hologram base -->
+        <div class="avatar-base"></div>
+      </div>
+    </button>
+    <div id="oracle-win" class="hidden">
+      <div id="oracle-head">
+        <div class="oh-title">
+          <span class="gc blink">◉</span>&nbsp;ABHIT&nbsp;<span class="dc">— ask me anything</span>
+        </div>
+        <div class="oh-ctrl">
+          <span id="oracle-clear-btn" title="Clear">⟳</span>
+          <span id="oracle-close-btn" title="Close">✕</span>
+        </div>
+      </div>
+      <div id="oracle-msgs">
+        <div class="omsg bot">
+          <div class="opfx gc">&gt; ABHIT:</div>
+          <div class="otext">Hey! I'm Abhit. Ask me anything — my projects, skills, experience, or what I'm building next.</div>
+        </div>
+      </div>
+      <div id="oracle-inp-row">
+        <span class="dc">&gt;</span>
+        <input type="text" id="oracle-inp" placeholder="Ask anything...">
+        <button id="oracle-send-btn">⏎</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/config.js?v=8"></script>
+  <script src="js/matrix-rain.js?v=8"></script>
+  <script src="js/chatbot.js?v=8"></script>
+  <script src="js/app.js?v=8"></script>
+</body>
+</html>

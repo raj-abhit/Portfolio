@@ -1,0 +1,16 @@
+{
+  "permissions": {
+    "allow": [
+      "mcp__Claude_Preview__preview_start",
+      "Bash(netstat -ano)",
+      "Bash(taskkill /PID 25444 /F)",
+      "Bash(cmd /c \"taskkill /PID 25444 /F\")",
+      "Bash(gh auth status)",
+      "Bash(findstr \":3030\")",
+      "Bash(where python3)",
+      "Bash(where python)",
+      "Bash(python3 -c \"import http.server; print\\(''ok''\\)\")",
+      "Bash(timeout 3 python3 server.py)"
+    ]
+  }
+}
