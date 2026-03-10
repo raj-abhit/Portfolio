@@ -26,7 +26,7 @@
 
   // ── Toggle ──────────────────────────────────────────
   function toggleOracle() {
-    isOpen = !isOpen;
+    isOpen = oracleWin.classList.contains('hidden');
     oracleWin.classList.toggle('hidden', !isOpen);
     if (isOpen) setTimeout(() => oracleInp.focus(), 50);
   }
@@ -37,9 +37,7 @@
   if (oracleNavBtn) {
     oracleNavBtn.addEventListener('click', (e) => {
       e.preventDefault();
-      isOpen = true;
-      oracleWin.classList.remove('hidden');
-      setTimeout(() => oracleInp.focus(), 50);
+      toggleOracle();
     });
   }
 

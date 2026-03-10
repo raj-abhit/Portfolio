@@ -33,15 +33,15 @@
       if (y < 0) { drops[i]++; continue; }
 
       const r = Math.random();
-      // Leading character: bright white flash
+      // Leading character: bright green flash
       if (r > 0.97) {
-        ctx.fillStyle = '#e0ffe0';
+        ctx.fillStyle = '#00ff41';
       } else if (r > 0.88) {
-        ctx.fillStyle = '#00ff41'; // bright green
+        ctx.fillStyle = '#00cc33'; // bright green
       } else if (r > 0.6) {
-        ctx.fillStyle = '#00cc33'; // medium green
+        ctx.fillStyle = '#009922'; // medium green
       } else {
-        ctx.fillStyle = '#008f11'; // dim green
+        ctx.fillStyle = '#006611'; // dark green
       }
 
       const char = CHARS[Math.floor(Math.random() * CHARS.length)];
