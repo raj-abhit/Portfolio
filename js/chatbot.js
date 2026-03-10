@@ -1,4 +1,4 @@
-/* Oracle Chatbot — powered by Groq (LLaMA 3.3-70b) */
+/* Oracle Chatbot — powered by FastAPI + Groq (server-side) */
 (function () {
   const oracleBtn      = document.getElementById('oracle-btn');
   const oracleWin      = document.getElementById('oracle-win');
@@ -9,30 +9,35 @@
   const oracleMsgs     = document.getElementById('oracle-msgs');
   const oracleNavBtn   = document.getElementById('oracle-nav-btn');
 
-  let history = [];   // conversation history for multi-turn
-  let isOpen  = false;
-  let isBusy  = false;
+  let history   = [];
+  let sessionId = '';
+  let isBusy    = false;
 
-  // ── Load API key from server ────────────────────────
-  (async function loadApiKey() {
+  // ── Visitor registration ──────────────────────────────
+  (async function registerVisitor() {
+    let vid = sessionStorage.getItem('visitor_id');
     try {
-      const res = await fetch('/api/config');
+      const res = await fetch(CONFIG.VISITOR_ENDPOINT + '/register', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ visitor_id: vid, referrer: document.referrer }),
+      });
       if (res.ok) {
         const data = await res.json();
-        if (data.GROQ_API_KEY) CONFIG.GROQ_API_KEY = data.GROQ_API_KEY;
+        sessionStorage.setItem('visitor_id', data.visitor_id);
       }
-    } catch (e) { /* will fall back to CONFIG default */ }
+    } catch (e) { /* visitor tracking is optional */ }
   })();
 
   // ── Toggle ──────────────────────────────────────────
   function toggleOracle() {
-    isOpen = oracleWin.classList.contains('hidden');
-    oracleWin.classList.toggle('hidden', !isOpen);
-    if (isOpen) setTimeout(() => oracleInp.focus(), 50);
+    const isHidden = oracleWin.classList.contains('hidden');
+    oracleWin.classList.toggle('hidden', !isHidden);
+    if (isHidden) setTimeout(() => oracleInp.focus(), 50);
   }
 
   oracleBtn.addEventListener('click', toggleOracle);
-  oracleCloseBtn.addEventListener('click', () => { isOpen = false; oracleWin.classList.add('hidden'); });
+  oracleCloseBtn.addEventListener('click', () => oracleWin.classList.add('hidden'));
 
   if (oracleNavBtn) {
     oracleNavBtn.addEventListener('click', (e) => {
@@ -44,6 +49,7 @@
   // ── Clear history ───────────────────────────────────
   oracleClearBtn.addEventListener('click', () => {
     history = [];
+    sessionId = '';
     oracleMsgs.innerHTML = '';
     appendMsg('bot', 'Memory cleared. Ask me anything fresh!');
   });
@@ -67,42 +73,28 @@
     const typingId = appendTyping();
 
     try {
-      if (!CONFIG.GROQ_API_KEY || CONFIG.GROQ_API_KEY === 'YOUR_GROQ_API_KEY_HERE') {
-        throw new Error('API key not configured. Add your Groq key to js/config.js to activate the chatbot.');
-      }
-
-      const endpoint = 'https://api.groq.com/openai/v1/chat/completions';
-
-      // Build messages array with system prompt first
-      const apiMessages = [
-        { role: 'system', content: CONFIG.ORACLE_SYSTEM_PROMPT },
-        ...history,
-      ];
-
-      const res = await fetch(endpoint, {
+      const res = await fetch(CONFIG.CHAT_ENDPOINT, {
         method: 'POST',
-        headers: {
-          'Content-Type':  'application/json',
-          'Authorization': `Bearer ${CONFIG.GROQ_API_KEY}`,
-        },
+        headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          model:      CONFIG.GROQ_MODEL,
-          max_tokens: 400,
-          messages:   apiMessages,
+          message:    text,
+          visitor_id: sessionStorage.getItem('visitor_id') || '',
+          session_id: sessionId,
+          history:    history.slice(0, -1),  // send previous turns (current msg sent as 'message')
         }),
       });
 
       if (!res.ok) {
         const err = await res.json().catch(() => ({}));
-        throw new Error(err.error?.message || `HTTP ${res.status}`);
+        throw new Error(err.detail || `HTTP ${res.status}`);
       }
 
-      const data  = await res.json();
-      const reply = data.choices[0].message.content;
-      history.push({ role: 'assistant', content: reply });
+      const data = await res.json();
+      sessionId  = data.session_id;
+      history.push({ role: 'assistant', content: data.reply });
 
       removeTyping(typingId);
-      typewriterMsg(reply);
+      typewriterMsg(data.reply);
 
     } catch (err) {
       removeTyping(typingId);
@@ -153,7 +145,6 @@
     div.appendChild(body);
     oracleMsgs.appendChild(div);
 
-    // Start talking animation
     if (avatar3d) avatar3d.classList.add('talking');
 
     let i = 0;
@@ -163,7 +154,6 @@
         oracleMsgs.scrollTop = oracleMsgs.scrollHeight;
       } else {
         clearInterval(tick);
-        // Stop talking animation
         if (avatar3d) avatar3d.classList.remove('talking');
       }
     }, 12);

@@ -1,0 +1,79 @@
+{
+  "name": "Abhit Raj",
+  "tagline": "AI/ML Engineer",
+  "location": "Jalandhar, Punjab, India",
+  "email": "rajabhit867@gmail.com",
+  "phone": "+91-9608722031",
+  "github": "github.com/raj-abhit",
+  "linkedin": "linkedin.com/in/abhit-raj12",
+  "leetcode": "leetcode.com/u/Abhit_Raj",
+  "graduating": "July 2026",
+  "university": "IKGPTU",
+  "degree": "B.Tech CS with AIML",
+  "status": "Open to AI/ML roles, internships, and research collaborations",
+  "experience": [
+    {
+      "role": "AI/ML Intern",
+      "company": "DigitalYug Innovation",
+      "period": "Dec 2025 - Present",
+      "highlights": [
+        "Built RAG applications with LLMs",
+        "Transformer-based DL pipelines",
+        "Deployed via FastAPI"
+      ]
+    },
+    {
+      "role": "Data Science Intern",
+      "company": "Unified Mentor",
+      "period": "Sep 2025 - Nov 2025",
+      "highlights": [
+        "Laptop Price Prediction (92%+ R2)",
+        "Healthcare Recommendation System",
+        "Stock Analysis — all deployed on Streamlit"
+      ]
+    }
+  ],
+  "skills": [
+    "Python", "SQL", "LangChain", "LangGraph", "CrewAI", "RAG", "FAISS",
+    "PyTorch", "TensorFlow", "Transformers", "Scikit-Learn", "FastAPI",
+    "Docker", "Groq/Gemini/OpenAI APIs", "Pandas", "NumPy", "Streamlit",
+    "Prompt Engineering"
+  ],
+  "projects": [
+    {
+      "name": "Legal RAG System",
+      "description": "RAG over 7 Indian laws (Constitution, BNS, BNSS, RTI, POCSO, IT Act, NDPS). Multilingual: English + Hindi + Hinglish.",
+      "stack": "LangChain + FAISS + Groq LLaMA-3.3-70b + FastAPI + Docker"
+    },
+    {
+      "name": "Market Research AI Agent",
+      "description": "5-agent CrewAI pipeline: Market Analyst, Competitive Intel, Customer Insights, Product Strategy, Business Analyst. Fully autonomous market research.",
+      "stack": "CrewAI + Groq + LangChain"
+    },
+    {
+      "name": "Doctor Recommendation System",
+      "description": "Symptoms in 6 Indian languages translated via MarianMT, Gemini triage, PubMedBERT classification, doctor matching across 20 specializations.",
+      "stack": "MarianMT + Gemini + PubMedBERT + FastAPI"
+    },
+    {
+      "name": "Research Blog AI Agent",
+      "description": "2-agent CrewAI (Research + Blog Writer). Modular backend supporting OpenAI/Groq/Anthropic.",
+      "stack": "CrewAI + Multi-LLM"
+    }
+  ],
+  "achievements": [
+    "Basketball Team Captain — Silver Medal at IKGPTU Inter-University",
+    "Placement Coordinator — Organized drives for 200+ students"
+  ],
+  "certifications": [
+    "AI Engineer (365 Data Science)",
+    "SQL (HackerRank)",
+    "DS & ML Bootcamp (Udemy)"
+  ],
+  "personality": {
+    "tone": "friendly, confident, and slightly nerdy",
+    "style": "like texting a friend who's curious about your work",
+    "max_words": 100,
+    "first_person": true
+  }
+}

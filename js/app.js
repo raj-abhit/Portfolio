@@ -152,8 +152,26 @@
   // SCROLL REVEAL
   // ═══════════════════════════════════════════════════
   function initReveal() {
+    const tracked = new Set();
     const obs = new IntersectionObserver(entries => {
-      entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.classList.add('visible');
+          // Track page section view
+          const sec = e.target.closest('.sec') || e.target.closest('#hero');
+          if (sec && sec.id && !tracked.has(sec.id)) {
+            tracked.add(sec.id);
+            const vid = sessionStorage.getItem('visitor_id');
+            if (vid && typeof CONFIG !== 'undefined') {
+              navigator.sendBeacon(
+                CONFIG.VISITOR_ENDPOINT + '/track',
+                new Blob([JSON.stringify({ visitor_id: vid, page: '#' + sec.id })],
+                  { type: 'application/json' })
+              );
+            }
+          }
+        }
+      });
     }, { threshold: 0.08 });
     document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
   }
