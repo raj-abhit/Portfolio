@@ -40,6 +40,11 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
+# Health check for UptimeRobot / Render
+@app.get("/health")
+async def health_check():
+    return {"status": "ok"}
+
 # API routers
 app.include_router(chat.router, prefix="/api")
 app.include_router(visitors.router, prefix="/api/visitor")
